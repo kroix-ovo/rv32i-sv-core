@@ -200,3 +200,7 @@ The details are in the dated entries below.
 **E-28. The scoreboard can't see every register write. (open)** The retirement port gives the test PC and instruction bits. The UVM model computes register values, while the scoreboard compares the DUT's retirement stream, memory traffic and signatures, and trap records. If a wrong register value never affects one of those observations, that case can pass. A matching load word on the bus also leaves the core's sign extension to be checked through what the program does with the loaded value.
 
 **Fix so far.** The directed program explicitly checks results, including signed loads. Full per-retirement comparison would need visibility into the actual destination register and write data. [Core retirement ports](../rtl/rv32i_core.sv) · [UVM scoreboard](../tb/uvm/rv32i_scoreboard.svh) · [Directed program](../sim/build_programs.py)
+
+**E-29. CI couldn't find `ccache`.** The Icarus benches passed. Verilator 5.048 generated the cocotb makefile, which tried to compile with `ccache g++`. The runner didn't have `ccache`, so make stopped with error 127 before cocotb ran.
+
+**Fix.** Install `ccache` alongside Icarus in the RTL workflow. [Failed run](https://github.com/kroix-ovo/rv32i-sv-core/actions/runs/46466356140) · [RTL workflow](../.github/workflows/rtl.yml)
