@@ -139,4 +139,6 @@ The sources that informed the design are listed in [docs/references.md](docs/ref
 
 ## Current verification record
 
+See the [errors log](docs/errors_log.md) for dated failures, fixes, and open checks.
+
 On 2026-09-25, slang elaborated the pipeline with zero errors and warnings. Icarus 14 passed the ALU, directed-program, and nine-trap tests. Cocotb 2.0.1 passed three CPU scenarios with retirement scoreboards and pipeline coverage. Vivado 2023.2 xsim passed the same three SystemVerilog benches. The Arty A7-100T implementation uses four RAMB36 blocks, 1,631 LUTs, and 1,560 registers; routed setup slack is +0.681 ns at the 10 ns clock constraint. The bitstream was generated but has not been tested on a physical board. See [docs/pipeline_vivado_report.md](docs/pipeline_vivado_report.md) for the exact evidence and remaining warnings.
