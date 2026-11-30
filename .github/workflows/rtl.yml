@@ -16,8 +16,9 @@ jobs:
         uses: veryl-lang/setup-verilator@b155747595eb4b817473a83045ba1da581c4084b # v1
         with:
           version: "5.048"
-      - name: Install Icarus Verilog and ccache
-        run: sudo apt-get update && sudo apt-get install -y iverilog ccache
+      # The prebuilt Verilator 5.048 uses ccache and mold for its C++ harness.
+      - name: Install Icarus Verilog and Verilator build dependencies
+        run: sudo apt-get update && sudo apt-get install -y iverilog ccache mold
       - name: Install Python verification dependencies
         run: python -m pip install --upgrade pip && python -m pip install -r requirements-dev.txt
       - name: Build programs and run RTL tests

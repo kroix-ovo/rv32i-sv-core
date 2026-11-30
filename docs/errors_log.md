@@ -201,6 +201,6 @@ The details are in the dated entries below.
 
 **Fix so far.** The directed program explicitly checks results, including signed loads. Full per-retirement comparison would need visibility into the actual destination register and write data. [Core retirement ports](../rtl/rv32i_core.sv) · [UVM scoreboard](../tb/uvm/rv32i_scoreboard.svh) · [Directed program](../sim/build_programs.py)
 
-**E-29. CI couldn't find `ccache`.** The Icarus benches passed. Verilator 5.048 generated the cocotb makefile, which tried to compile with `ccache g++`. The runner didn't have `ccache`, so make stopped with error 127 before cocotb ran.
+**E-29. CI was missing two Verilator build tools.** The Icarus benches passed. Verilator 5.048 generated the cocotb makefile, which tried to compile with `ccache g++`. The runner didn't have `ccache`, so make stopped with error 127. After adding it, compilation finished and linking failed with `cannot find 'ld'` because the makefile asked for `-fuse-ld=mold`.
 
-**Fix.** Install `ccache` alongside Icarus in the RTL workflow. [Failed run](https://github.com/kroix-ovo/rv32i-sv-core/actions/runs/46466356140) · [RTL workflow](../.github/workflows/rtl.yml)
+**Fix.** Install `ccache` and `mold` alongside Icarus in the RTL workflow. [Compiler failure](https://github.com/kroix-ovo/rv32i-sv-core/actions/runs/46466356140) · [Linker failure](https://github.com/kroix-ovo/rv32i-sv-core/actions/runs/46466641783) · [RTL workflow](../.github/workflows/rtl.yml)
